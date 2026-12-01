@@ -1,0 +1,11 @@
+Validation,Records Tested,Mismatches,Status
+Cancellation identification,1067371,0,Passed
+Adjustment identification,1067371,0,Passed
+Negative quantity identification,1067371,0,Passed
+Zero-price identification,1067371,0,Passed
+Negative-price identification,1067371,0,Passed
+Missing customer identification,1067371,0,Passed
+Missing description identification,1067371,0,Passed
+Line value calculation,1067371,0,Passed
+Exact duplicate identification,1067371,0,Passed
+Transaction classification,1067371,0,Passed
