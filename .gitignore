@@ -3,30 +3,38 @@ __pycache__/
 *.py[cod]
 .venv/
 .env
+.env.*
+!.env.example
 .ipynb_checkpoints/
-# Raw/processed data are local-only; keep dictionary and project-control CSVs
+
+# Raw and processed data
 /data/raw/*
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
-# Model outputs and local databases
+
+# Model artifacts: exclude all except the selected API model
 *.pkl
 *.joblib
-*.db
-# OS/editor
-.DS_Store
-.vscode/
+!models/isolation_forest_tax_risk.joblib
 
-# Additional security protections
-.env.*
-!.env.example
+# Local MLflow tracking and databases
+mlruns/
+mlflow.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Security
 *.pem
 *.key
 credentials.json
 service-account*.json
 
-# Testing and execution artefacts
+# Testing and execution artifacts
 .pytest_cache/
 *.log
-*.sqlite
-*.sqlite3
+
+# OS and editor
+.DS_Store
+.vscode/

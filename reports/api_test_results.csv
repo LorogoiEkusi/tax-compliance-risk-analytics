@@ -1,0 +1,5 @@
+Test,Endpoint,Expected HTTP Status,Actual HTTP Status,Result
+Health endpoint,/health,200,200,PASS
+Ordinary transaction,/predict,200,200,PASS
+Unusual transaction,/predict,200,200,PASS
+Missing required field,/predict,422,422,PASS
