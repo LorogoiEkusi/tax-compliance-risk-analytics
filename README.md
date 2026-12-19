@@ -1,4 +1,4 @@
-# Predictive Tax Compliance Risk & Revenue Assurance Analytics Platform
+# Tax-compliance-risk-analytics
 
 ## 1. Project Overview
 
