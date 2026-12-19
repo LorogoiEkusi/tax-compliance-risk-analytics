@@ -9,6 +9,9 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from monitoring.batch_monitor import monitor_batch
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
@@ -129,7 +132,7 @@ header()
 with st.sidebar:
     st.title("Explore the prototype")
     page = st.radio("Dashboard sections", [
-        "Overview", "Anomaly explorer", "Explainability", "Ethical compliance"
+        "Overview", "Anomaly explorer", "Explainability", "Ethical compliance", "Monitoring"
     ])
     st.divider()
     st.caption("BAN6800 · MSc Data Analytics")
@@ -292,3 +295,59 @@ elif page == "Ethical compliance":
     - The later-period test data had already been explored; results are based on internal chronological validation.
     """)
     st.caption("Source: BAN6800 Module 4 Model Development and Validation Report; Module 1 Ethical AI Charter.")
+
+elif page == "Monitoring":
+    st.subheader("Batch monitoring and governance")
+    st.write(
+        "This prototype checks the quality and scoring behaviour of a demonstration batch. "
+        "It compares the observed flag rate with the documented 3.09% internal validation benchmark."
+    )
+    st.warning(
+        "This is a screening aid, not a live production monitor or statistical drift detector. "
+        "Do not upload confidential taxpayer, personal or restricted organisational data."
+    )
+    monitor_file = st.file_uploader(
+        "Upload a non-confidential demonstration CSV for batch monitoring",
+        type=["csv"],
+        key="monitoring_csv"
+    )
+    if monitor_file is not None:
+        try:
+            monitor_input = pd.read_csv(monitor_file)
+            monitor_scored = score_rows(monitor_input, artifact)
+            monitor_result = monitor_batch(monitor_input, monitor_scored)
+            m = monitor_result.to_dict()
+            a, b, c, d = st.columns(4)
+            a.metric("Rows received", f"{m['rows_received']:,}")
+            b.metric("Rows flagged", f"{m['flagged_rows']:,}")
+            c.metric("Observed flag rate", f"{m['observed_flag_rate']:.2%}")
+            d.metric("Validation benchmark", f"{m['validation_benchmark_flag_rate']:.2%}")
+            st.metric("Absolute difference from benchmark", f"{m['absolute_flag_rate_difference']:.2%}")
+            if m["status"] == "REVIEW":
+                st.error("Flag-rate difference exceeds the 2 percentage-point screening band. Investigate context; this is not proof of drift.")
+            elif m["status"] == "WITHIN SCREENING BAND":
+                st.success("Observed rate is within the illustrative screening band. This does not establish model stability.")
+            else:
+                st.info("No rows were supplied.")
+            quality = pd.DataFrame([
+                ["Missing required cells", m["missing_required_cells"]],
+                ["Invalid date rows", m["invalid_date_rows"]],
+                ["Invalid numeric cells", m["invalid_numeric_rows"]],
+                ["Zero/negative price rows", m["zero_or_negative_price_rows"]],
+                ["Negative quantity rows", m["negative_quantity_rows"]],
+            ], columns=["Input quality check", "Count"])
+            st.markdown("#### Input quality")
+            st.dataframe(quality, hide_index=True, use_container_width=True)
+            st.markdown("#### Monitoring limitations")
+            for limitation in m["limitations"]:
+                st.write(f"• {limitation}")
+            st.download_button(
+                "Download batch monitoring summary",
+                pd.DataFrame([m]).to_csv(index=False).encode("utf-8"),
+                "batch_monitoring_summary.csv",
+                "text/csv"
+            )
+        except Exception as exc:
+            st.error(f"Batch monitoring could not be completed: {exc}")
+    else:
+        st.info("Upload a small synthetic or otherwise non-confidential CSV using the six required scoring columns to generate a batch monitoring summary.")

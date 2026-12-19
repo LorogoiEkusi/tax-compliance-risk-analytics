@@ -1,4 +1,4 @@
-# Predictive Tax Compliance Risk & Revenue Assurance Analytics Platform
+# Tax-compliance-risk-analytics
 
 ## 1. Project Overview
 
@@ -150,3 +150,24 @@ Data preparation, exploratory analysis, model experiments, explainability work a
 Remaining work includes final documentation, report consolidation, governance review and final academic submission checks.
 
 The API is an academic prototype, not a production tax-administration service.
+
+
+## 14. Batch Monitoring Prototype
+
+A batch-level monitoring utility is available in `monitoring/batch_monitor.py`. It reports required-field quality indicators and compares the scored-batch anomaly rate with the documented 3.09% internal validation benchmark. This is a screening comparison only; it is not statistical drift detection or a live production monitoring service. The Streamlit dashboard includes a Monitoring section for non-confidential demonstration CSVs.
+
+## 15. Model Card and Responsible Use
+
+See `docs/MODEL_CARD.md` for intended use, out-of-scope use, data, evaluation, explainability, fairness limitations, human oversight and monitoring recommendations.
+
+## 16. Tests, CI and Container Configuration
+
+- `tests/` contains API and batch-monitoring tests.
+- `.github/workflows/ci.yml` defines automated compile and test checks on pushes and pull requests.
+- `Dockerfile.api` and `Dockerfile.dashboard` define separate container images.
+- `docker-compose.yml` runs the local API and dashboard together.
+- `requirements-api.txt` contains the lean API runtime dependencies.
+
+These are repository configurations. They become verified operational evidence only after the workflow runs successfully in GitHub Actions and the containers build and run successfully in a Docker-enabled environment.
+
+See `docs/TECHNICAL_COMPLETION_GUIDE.md` for local test, Docker, GitHub Actions and monitoring instructions.

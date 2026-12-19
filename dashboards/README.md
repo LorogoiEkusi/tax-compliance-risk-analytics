@@ -4,17 +4,17 @@
 From the repository root:
 
 ```bash
-python -m pip install -r dashboard/requirements.txt
-python -m streamlit run dashboard/app.py
+python -m pip install -r dashboards/requirements.txt
+python -m streamlit run dashboards/app.py
 ```
 
 The app expects `models/isolation_forest_tax_risk.joblib` at the repository root.
 
 ## Deploy to Streamlit Community Cloud
-1. Push this repository to GitHub.
+1. Push the repository to GitHub.
 2. In Streamlit Community Cloud, create an app from the repository.
-3. Set the app file path to `dashboard/app.py`.
-4. Set the dependency file to `dashboard/requirements.txt` if the deployment interface offers that setting. Otherwise copy these dependencies into the root `requirements.txt` or use a root requirements file dedicated to deployment.
+3. Set the app file path to `dashboards/app.py`.
+4. Set the dependency file to `dashboards/requirements.txt` if the deployment interface offers that setting.
 5. Deploy and test the public URL in a private/incognito browser.
 
 ## Input schema for transaction scoring
